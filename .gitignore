@@ -1,0 +1,7 @@
+# runtime / local
+*/execution_history/
+*/versions/
+*backup*.json
+.DS_Store
+*/chat.json
+*/operation_history.json

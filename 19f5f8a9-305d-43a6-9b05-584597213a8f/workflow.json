@@ -1,0 +1,1324 @@
+{
+  "id": "19f5f8a9-305d-43a6-9b05-584597213a8f",
+  "name": "edit_image",
+  "folderId": null,
+  "nodes": [
+    {
+      "id": "node_1781681576137_start",
+      "type": "start",
+      "label": "开始",
+      "position": {
+        "x": 0,
+        "y": 698
+      },
+      "data": {
+        "inputFields": [
+          {
+            "key": "images",
+            "type": "string[]",
+            "description": "图片列表",
+            "children": []
+          },
+          {
+            "key": "prompt",
+            "type": "string",
+            "description": "提示词",
+            "required": true,
+            "children": []
+          },
+          {
+            "key": "model",
+            "type": "select",
+            "value": "",
+            "description": "模型名称（需与所选插件匹配：keling / qwen / jimeng / openai / gemini / libtv 模型 key）",
+            "required": true,
+            "inputMode": "native",
+            "children": [],
+            "options": [
+              "kling/kling-v3-image-generation",
+              "kling/kling-v3-omni-image-generation",
+              "qwen-image-2.0-pro",
+              "qwen-image-2.0",
+              "qwen-image-edit",
+              "wan2.7-image-pro",
+              "wan2.7-image",
+              "jimeng-5.0",
+              "jimeng-4.6",
+              "jimeng-4.5",
+              "jimeng-4.1",
+              "jimeng-4.0",
+              "gpt-image-2",
+              "gpt-image-2.5",
+              "gpt-image-2.5-sunburst",
+              "gpt-image-2.5-flare",
+              "gpt-image-2.6-sunburst",
+              "gpt-image-2.6-flare",
+              "flux-kontext-pro",
+              "flux-kontext-max",
+              "nano-banana",
+              "gemini-3-pro-image-preview",
+              "gemini-2.5-flash-image",
+              "lib-prism",
+              "lib-image-2.6-s",
+              "lib-image-2.6-a",
+              "lib-image-2.5-s",
+              "lib-image-2.5-f",
+              "lib-image-2",
+              "kling-image-4.0",
+              "doubao-seedream-5-5",
+              "doubao-seedream-5-0-pro",
+              "seedream-5",
+              "minimax-h3-image",
+              "minimax-h3-image-hs",
+              "nebula-ultra",
+              "nebula-2.1",
+              "nebula-2-flash",
+              "flux-3-image",
+              "qwen-image-3",
+              "qwen",
+              "mj-v8.2",
+              "mj-v7",
+              "qwen-edit"
+            ]
+          },
+          {
+            "key": "aspect",
+            "type": "select",
+            "required": true,
+            "options": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4"
+            ],
+            "children": []
+          },
+          {
+            "key": "size",
+            "type": "select",
+            "required": true,
+            "options": [
+              "1k",
+              "2k",
+              "4k"
+            ],
+            "children": []
+          },
+          {
+            "key": "mask",
+            "type": "string",
+            "value": "",
+            "children": []
+          },
+          {
+            "key": "plugin",
+            "type": "select",
+            "value": "",
+            "description": "插件名称（分流依据）",
+            "required": true,
+            "inputMode": "native",
+            "options": [
+              "keling",
+              "qwen",
+              "jimeng",
+              "openai",
+              "gemini",
+              "libtv"
+            ],
+            "children": []
+          },
+          {
+            "children": [],
+            "description": "输出文件格式（jpeg/png/webp/gif），仅 libtv 的 Lib Image 2.6 支持可选；留空用模型默认",
+            "key": "outputFormat",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "children": [],
+            "description": "背景处理（auto/transparent/opaque），仅 libtv 的 Lib Image 2.5/2.6 与 Seedream 5.5 支持可选；留空用模型默认",
+            "key": "background",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "children": [],
+            "description": "画质（1K/2K/4K 或 low/medium/high/xhigh/max），仅 libtv 支持；留空按 size 档位推断",
+            "key": "quality",
+            "type": "string",
+            "value": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "node_1781681576137_end",
+      "type": "end",
+      "label": "结束",
+      "position": {
+        "x": 1650,
+        "y": 0
+      },
+      "data": {
+        "outputs": [
+          {
+            "key": "error",
+            "type": "string",
+            "value": "错误的提供商",
+            "children": []
+          }
+        ],
+        "outputPreviewEnabled": true
+      }
+    },
+    {
+      "id": "node_1781686908308_6flfam",
+      "type": "switch",
+      "label": "nodes.switch.label",
+      "position": {
+        "x": 1320,
+        "y": 698
+      },
+      "data": {
+        "sourceNodeId": "node_1782281779113_6rk17s",
+        "sourceHandle": "source",
+        "conditions": [
+          {
+            "conditions": [
+              {
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_1781686912427_7hb8",
+                "operator": "equals",
+                "value": "case-0",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "cond_1781686912427_7hb8",
+            "joiner": "and"
+          },
+          {
+            "conditions": [
+              {
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_1782273364173_chpi",
+                "operator": "equals",
+                "value": "case-1",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "cond_1782273364173_chpi",
+            "joiner": "and"
+          },
+          {
+            "conditions": [
+              {
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_1782281410888_ywvg",
+                "operator": "equals",
+                "value": "case-2",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "cond_1782281410888_ywvg",
+            "joiner": "and"
+          },
+          {
+            "conditions": [
+              {
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_1782282908847_d6nx",
+                "operator": "equals",
+                "value": "case-3",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "cond_1782282908847_d6nx",
+            "joiner": "and"
+          },
+          {
+            "conditions": [
+              {
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_gemini_case4",
+                "operator": "equals",
+                "value": "case-4",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "group_1785492422085_6zj4",
+            "joiner": "and"
+          },
+          {
+            "conditions": [
+              {
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_libtv_case5",
+                "operator": "equals",
+                "value": "case-5",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "group_libtv_case5",
+            "joiner": "and"
+          }
+        ]
+      }
+    },
+    {
+      "id": "node_1782272004979_7i96r6",
+      "type": "aliyun_kling_image_generation",
+      "label": "可灵图像生成",
+      "position": {
+        "x": 1650,
+        "y": 1502
+      },
+      "data": {
+        "apiKey": "{{ __config__[\"workflow.aliyun-ai\"][\"apiKey\"]}}",
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "aspectRatio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
+        "resolution": "{{ __data__[\"node_1781681576137_start\"].size }}",
+        "n": 1,
+        "resultType": "single",
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "object",
+                "children": []
+              },
+              {
+                "key": "requestId",
+                "type": "string"
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "sourceHandle": "case-0",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
+        "images": "{{ __data__[\"node_1783940935348_adxsie\"].urls }}"
+      }
+    },
+    {
+      "id": "node_1782272119586_dim19h",
+      "type": "variable_aggregate",
+      "label": "nodes.variable_aggregate.label",
+      "position": {
+        "x": 1980,
+        "y": 698
+      },
+      "data": {
+        "strategy": "first_non_empty",
+        "groups": [
+          {
+            "id": 1782272122681,
+            "key": "images",
+            "variables": [
+              {
+                "children": [],
+                "inputMode": "variable",
+                "key": "keling",
+                "type": "any",
+                "value": "{{ __data__[\"node_1782272004979_7i96r6\"].data.images }}"
+              },
+              {
+                "children": [],
+                "inputMode": "variable",
+                "key": "qwen",
+                "type": "any",
+                "value": "{{ __data__[\"node_1782273534381_i64jku\"].data.images }}"
+              },
+              {
+                "children": [],
+                "inputMode": "variable",
+                "key": "jimeng",
+                "type": "any",
+                "value": "{{ __data__[\"node_1782281425296_uwjx97\"].data.images }}"
+              },
+              {
+                "children": [],
+                "key": "openai",
+                "type": "any",
+                "value": "{{ __data__[\"node_1782282946001_rr0sss\"].data.images }}"
+              },
+              {
+                "children": [],
+                "key": "gemini",
+                "type": "any",
+                "value": "{{ __data__[\"node_1785492437794_9kmwwg\"].data.images }}"
+              },
+              {
+                "children": [],
+                "inputMode": "variable",
+                "key": "libtv",
+                "type": "any",
+                "value": "{{ __data__[\"node_1794910407016_su2qb6\"].urls }}"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "result",
+            "type": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "string[]",
+                "value": ""
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1782272004979_7i96r6",
+        "sourceHandle": "source"
+      }
+    },
+    {
+      "id": "node_1782272191524_rvv1lk",
+      "type": "end",
+      "label": "nodes.end.label",
+      "position": {
+        "x": 2310,
+        "y": 698
+      },
+      "data": {
+        "outputs": [
+          {
+            "key": "result",
+            "type": "string[]",
+            "value": "{{ __data__[\"node_1782272119586_dim19h\"].result.images }}",
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "node_1782273534381_i64jku",
+      "type": "aliyun_image_edit",
+      "label": "AI图像编辑",
+      "position": {
+        "x": 1650,
+        "y": 1273
+      },
+      "data": {
+        "apiKey": "{{ __config__[\"workflow.aliyun-ai\"][\"apiKey\"]}}",
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "size": "{{ __data__[\"node_1782281779113_6rk17s\"].size }}",
+        "n": 1,
+        "promptExtend": "true",
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "object",
+                "children": []
+              },
+              {
+                "key": "requestId",
+                "type": "string"
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "sourceHandle": "case-1",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
+        "images": "{{ __data__[\"node_1783940935348_adxsie\"].urls }}"
+      }
+    },
+    {
+      "id": "node_1782281425296_uwjx97",
+      "type": "jimeng_image_to_image",
+      "label": "AI图生图",
+      "position": {
+        "x": 1650,
+        "y": 1004
+      },
+      "data": {
+        "sessionId": "{{ __config__[\"workflow.jimeng\"][\"sessionId\"] }}",
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "ratio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
+        "resolution": "{{ __data__[\"node_1781681576137_start\"].size }}",
+        "sampleStrength": 0.7,
+        "baseUrl": "{{ __config__[\"workflow.jimeng\"][\"baseUrl\"] }}",
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean",
+            "dataType": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "dataType": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "image[]"
+              },
+              {
+                "key": "created",
+                "type": "number",
+                "dataType": "number"
+              },
+              {
+                "key": "inputImages",
+                "type": "image[]"
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "sourceHandle": "case-2",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
+        "images": "{{ __data__[\"node_1783940935348_adxsie\"].urls }}"
+      }
+    },
+    {
+      "id": "node_1782281779113_6rk17s",
+      "type": "run_code",
+      "label": "nodes.run_code.label",
+      "position": {
+        "x": 990,
+        "y": 698
+      },
+      "data": {
+        "code": "async function main({ params }) {\n  // 按插件名称分流：plugin -> switch case（select 受控值，无需归一化）\n  const map = {\n    keling: 'case-0',\n    qwen: 'case-1',\n    jimeng: 'case-2',\n    openai: 'case-3',\n    gemini: 'case-4',\n    libtv: 'case-5'\n  }\n  const target = map[params.plugin] || ''\n  // 模板直引 start 可能产生 undefined/'' 脏值，统一清洗成干净字符串\n  const clean = (v) => {\n    const s = String(v || '').trim()\n    return s === 'undefined' || s === 'null' ? '' : s\n  }\n  // libtv 高级选项：清洗后透传（插件侧按模型 schema 白名单决定是否生效）\n  const outputFormat = clean(params.outputFormat)\n  const background = clean(params.background)\n  // 画质：显式指定优先，否则按 size 档位推断\n  const explicitQuality = clean(params.quality)\n  let size = ''\n  let quality = ''\n  switch (String(params.size || '').toLowerCase()) {\n    case '1k':\n      size = '1024*1024'\n      quality = '1K'\n      break\n    case '2k':\n      size = '2048*2048'\n      quality = '2K'\n      break\n    case '4k':\n      quality = '4K'\n      break\n  }\n  if (explicitQuality) quality = explicitQuality\n  return { target, size, quality, outputFormat, background }\n}",
+        "sourceNodeId": "node_1781681576137_start",
+        "sourceHandle": "source",
+        "inputFields": [
+          {
+            "children": [],
+            "key": "plugin",
+            "required": true,
+            "type": "string",
+            "value": "{{ __data__[\"node_1781681576137_start\"].plugin }}"
+          },
+          {
+            "children": [],
+            "key": "size",
+            "required": true,
+            "value": "{{ __data__[\"node_1781681576137_start\"].size }}"
+          },
+          {
+            "children": [],
+            "key": "outputFormat",
+            "type": "string",
+            "value": "{{ __data__[\"node_1781681576137_start\"].outputFormat }}"
+          },
+          {
+            "children": [],
+            "key": "background",
+            "type": "string",
+            "value": "{{ __data__[\"node_1781681576137_start\"].background }}"
+          },
+          {
+            "children": [],
+            "key": "quality",
+            "type": "string",
+            "value": "{{ __data__[\"node_1781681576137_start\"].quality }}"
+          }
+        ],
+        "outputs": [
+          {
+            "children": [],
+            "key": "target",
+            "type": "string"
+          },
+          {
+            "children": [],
+            "key": "size",
+            "type": "string"
+          },
+          {
+            "children": [],
+            "key": "quality",
+            "type": "string"
+          },
+          {
+            "key": "outputFormat",
+            "type": "string"
+          },
+          {
+            "key": "background",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "id": "node_1782282946001_rr0sss",
+      "type": "ai_image_edit",
+      "label": "AI图片编辑",
+      "position": {
+        "x": 1650,
+        "y": 698
+      },
+      "data": {
+        "apiKey": "{{ __config__[\"workflow.ai-image\"][\"apiKey\"] }}",
+        "baseUrl": "{{ __config__[\"workflow.ai-image\"][\"baseUrl\"] }}",
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "aspectRatio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
+        "n": 1,
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "image[]"
+              },
+              {
+                "key": "taskId",
+                "type": "string"
+              },
+              {
+                "key": "model",
+                "type": "string"
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "sourceHandle": "case-3",
+        "image": "{{ __data__[\"node_1783940935348_adxsie\"].urls }}",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
+        "mask": "{{ __data__[\"node_1781681576137_start\"].mask }}"
+      }
+    },
+    {
+      "id": "node_1783940935348_adxsie",
+      "type": "sub_workflow",
+      "label": "nodes.sub_workflow.label",
+      "position": {
+        "x": 330,
+        "y": 698
+      },
+      "data": {
+        "outputs": [
+          {
+            "key": "urls",
+            "type": "array",
+            "value": [],
+            "inputMode": "native",
+            "children": [
+              {
+                "key": "url",
+                "type": "string",
+                "value": "",
+                "children": []
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781681576137_start",
+        "sourceHandle": "source",
+        "inputFields": [
+          {
+            "key": "urls",
+            "type": "string[]",
+            "value": "{{ __data__[\"node_1781681576137_start\"].images }}",
+            "children": []
+          }
+        ],
+        "workflowId": "c72d5ba1-9b64-4e14-a67b-8d32a96a48a0",
+        "workflowName": "批量上传文件"
+      }
+    },
+    {
+      "id": "node_1783994398616_axfhdx",
+      "type": "pluck_array_key",
+      "label": "nodes.pluck_array_key.label",
+      "position": {
+        "x": 660,
+        "y": 698
+      },
+      "data": {
+        "array": "{{ __data__[\"node_1783940935348_adxsie\"].urls }}",
+        "outputs": [
+          {
+            "key": "result",
+            "type": "string"
+          }
+        ],
+        "sourceNodeId": "node_1783940935348_adxsie",
+        "key": "url"
+      }
+    },
+    {
+      "id": "node_1785492437794_9kmwwg",
+      "type": "ai_image_edit",
+      "label": "AI图片编辑",
+      "position": {
+        "x": 1650,
+        "y": 429
+      },
+      "data": {
+        "apiKey": "{{ __config__[\"workflow.ai-image\"][\"本地gemini\"][\"apiKey\"] }}",
+        "baseUrl": "{{ __config__[\"workflow.ai-image\"][\"本地gemini\"][\"baseUrl\"] }}",
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "aspectRatio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
+        "n": 1,
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "image[]"
+              },
+              {
+                "key": "taskId",
+                "type": "string"
+              },
+              {
+                "key": "model",
+                "type": "string"
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "sourceHandle": "case-3",
+        "image": "{{ __data__[\"node_1783940935348_adxsie\"].urls }}",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
+        "apiMode": "responses",
+        "mask": "{{ __data__[\"node_1781681576137_start\"].mask }}"
+      }
+    },
+    {
+      "id": "node_1794910407016_su2qb6",
+      "type": "libtv_edit_image",
+      "label": "LibTV编辑图片",
+      "position": {
+        "x": 1650,
+        "y": 180
+      },
+      "data": {
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "quality": "{{ __data__[\"node_1782281779113_6rk17s\"].quality }}",
+        "ratio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
+        "count": 1,
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean",
+            "dataType": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "dataType": "object"
+          },
+          {
+            "key": "urls",
+            "type": "string[]",
+            "dataType": "string[]"
+          }
+        ],
+        "cliPath": "{{ __config__[\"workflow.libtv\"][\"cliPath\"] }}",
+        "imageUrls": "{{ __data__[\"node_1783940935348_adxsie\"].urls }}",
+        "nodeName": "工作流编辑图",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
+        "sourceHandle": "case-5",
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "outputFormat": "{{ __data__[\"node_1782281779113_6rk17s\"].outputFormat }}",
+        "background": "{{ __data__[\"node_1782281779113_6rk17s\"].background }}"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-node_1781686908308_6flfam-default-node_1781681576137_end-target",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1781681576137_end",
+      "sourceHandle": "default",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-case-0-node_1782272004979_7i96r6-target",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1782272004979_7i96r6",
+      "sourceHandle": "case-0"
+    },
+    {
+      "id": "e-node_1782272004979_7i96r6-source-node_1782272119586_dim19h-target",
+      "source": "node_1782272004979_7i96r6",
+      "target": "node_1782272119586_dim19h",
+      "sourceHandle": "source"
+    },
+    {
+      "id": "e-node_1782272119586_dim19h-source-node_1782272191524_rvv1lk-target",
+      "source": "node_1782272119586_dim19h",
+      "target": "node_1782272191524_rvv1lk",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-case-1-node_1782273534381_i64jku-target",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1782273534381_i64jku",
+      "sourceHandle": "case-1"
+    },
+    {
+      "id": "e-node_1782273534381_i64jku-source-node_1782272119586_dim19h-target",
+      "source": "node_1782273534381_i64jku",
+      "target": "node_1782272119586_dim19h",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-case-2-node_1782281425296_uwjx97-target",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1782281425296_uwjx97",
+      "sourceHandle": "case-2"
+    },
+    {
+      "id": "e-node_1782281425296_uwjx97-source-node_1782272119586_dim19h-target",
+      "source": "node_1782281425296_uwjx97",
+      "target": "node_1782272119586_dim19h",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-source-node_1781686908308_6flfam-target",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-case-3-node_1782282946001_rr0sss-target",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1782282946001_rr0sss",
+      "sourceHandle": "case-3"
+    },
+    {
+      "id": "e-node_1782282946001_rr0sss-source-node_1782272119586_dim19h-target",
+      "source": "node_1782282946001_rr0sss",
+      "target": "node_1782272119586_dim19h",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1782272004979_7i96r6-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1782272004979_7i96r6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:aspect-node_1782272004979_7i96r6-property:aspectRatio",
+      "source": "node_1781681576137_start",
+      "target": "node_1782272004979_7i96r6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:aspect",
+      "targetHandle": "property:aspectRatio"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:size-node_1782272004979_7i96r6-property:resolution",
+      "source": "node_1781681576137_start",
+      "target": "node_1782272004979_7i96r6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:size",
+      "targetHandle": "property:resolution"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1782272004979_7i96r6-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1782272004979_7i96r6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1782272004979_7i96r6-output:data.images-node_1782272119586_dim19h-property:groups[0].variables[0].value",
+      "source": "node_1782272004979_7i96r6",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:data.images",
+      "targetHandle": "property:groups[0].variables[0].value"
+    },
+    {
+      "id": "e-node_1782273534381_i64jku-output:data.images-node_1782272119586_dim19h-property:groups[0].variables[1].value",
+      "source": "node_1782273534381_i64jku",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:data.images",
+      "targetHandle": "property:groups[0].variables[1].value"
+    },
+    {
+      "id": "e-node_1782281425296_uwjx97-output:data.images-node_1782272119586_dim19h-property:groups[0].variables[2].value",
+      "source": "node_1782281425296_uwjx97",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:data.images",
+      "targetHandle": "property:groups[0].variables[2].value"
+    },
+    {
+      "id": "e-node_1782282946001_rr0sss-output:data.images-node_1782272119586_dim19h-property:groups[0].variables[3].value",
+      "source": "node_1782282946001_rr0sss",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:data.images",
+      "targetHandle": "property:groups[0].variables[3].value"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1782273534381_i64jku-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1782273534381_i64jku",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:size-node_1782273534381_i64jku-property:size",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1782273534381_i64jku",
+      "edgeKind": "reference",
+      "sourceHandle": "output:size",
+      "targetHandle": "property:size"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1782273534381_i64jku-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1782273534381_i64jku",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1782281425296_uwjx97-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281425296_uwjx97",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:aspect-node_1782281425296_uwjx97-property:ratio",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281425296_uwjx97",
+      "edgeKind": "reference",
+      "sourceHandle": "output:aspect",
+      "targetHandle": "property:ratio"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:size-node_1782281425296_uwjx97-property:resolution",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281425296_uwjx97",
+      "edgeKind": "reference",
+      "sourceHandle": "output:size",
+      "targetHandle": "property:resolution"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1782281425296_uwjx97-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281425296_uwjx97",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:size-node_1782281779113_6rk17s-input:size",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "edgeKind": "reference",
+      "sourceHandle": "output:size",
+      "targetHandle": "input:size"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1782282946001_rr0sss-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1782282946001_rr0sss",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:aspect-node_1782282946001_rr0sss-property:aspectRatio",
+      "source": "node_1781681576137_start",
+      "target": "node_1782282946001_rr0sss",
+      "edgeKind": "reference",
+      "sourceHandle": "output:aspect",
+      "targetHandle": "property:aspectRatio"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1782282946001_rr0sss-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1782282946001_rr0sss",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[0].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[0].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[0].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[0].conditions[0].field"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[1].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[1].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[1].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[1].conditions[0].field"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[2].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[2].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[2].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[2].conditions[0].field"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[3].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[3].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[3].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[3].conditions[0].field"
+    },
+    {
+      "id": "e-node_1781681576137_start-source-node_1783940935348_adxsie-target",
+      "source": "node_1781681576137_start",
+      "target": "node_1783940935348_adxsie",
+      "sourceHandle": "source"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:images-node_1783940935348_adxsie-input:urls",
+      "source": "node_1781681576137_start",
+      "target": "node_1783940935348_adxsie",
+      "edgeKind": "reference",
+      "sourceHandle": "output:images",
+      "targetHandle": "input:urls"
+    },
+    {
+      "id": "e-node_1783940935348_adxsie-output:urls-node_1782282946001_rr0sss-property:image",
+      "source": "node_1783940935348_adxsie",
+      "target": "node_1782282946001_rr0sss",
+      "edgeKind": "reference",
+      "sourceHandle": "output:urls",
+      "targetHandle": "property:image"
+    },
+    {
+      "id": "e-node_1783940935348_adxsie-output:urls-node_1782281425296_uwjx97-property:images",
+      "source": "node_1783940935348_adxsie",
+      "target": "node_1782281425296_uwjx97",
+      "edgeKind": "reference",
+      "sourceHandle": "output:urls",
+      "targetHandle": "property:images"
+    },
+    {
+      "id": "e-node_1783940935348_adxsie-output:urls-node_1782273534381_i64jku-property:images",
+      "source": "node_1783940935348_adxsie",
+      "target": "node_1782273534381_i64jku",
+      "edgeKind": "reference",
+      "sourceHandle": "output:urls",
+      "targetHandle": "property:images"
+    },
+    {
+      "id": "e-node_1783940935348_adxsie-output:urls-node_1782272004979_7i96r6-property:images",
+      "source": "node_1783940935348_adxsie",
+      "target": "node_1782272004979_7i96r6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:urls",
+      "targetHandle": "property:images"
+    },
+    {
+      "id": "e-node_1783940935348_adxsie-source-node_1783994398616_axfhdx-target",
+      "source": "node_1783940935348_adxsie",
+      "target": "node_1783994398616_axfhdx"
+    },
+    {
+      "id": "e-node_1783994398616_axfhdx-source-node_1782281779113_6rk17s-target",
+      "source": "node_1783994398616_axfhdx",
+      "target": "node_1782281779113_6rk17s"
+    },
+    {
+      "id": "e-node_1783940935348_adxsie-output:urls-node_1783994398616_axfhdx-property:array",
+      "source": "node_1783940935348_adxsie",
+      "target": "node_1783994398616_axfhdx",
+      "edgeKind": "reference",
+      "sourceHandle": "output:urls",
+      "targetHandle": "property:array"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[4].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[4].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[4].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[4].conditions[0].field"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-case-4-node_1785492437794_9kmwwg-target",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1785492437794_9kmwwg",
+      "edgeKind": "runtime",
+      "sourceHandle": "case-4",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1783940935348_adxsie-output:urls-node_1785492437794_9kmwwg-property:image",
+      "source": "node_1783940935348_adxsie",
+      "target": "node_1785492437794_9kmwwg",
+      "edgeKind": "reference",
+      "sourceHandle": "output:urls",
+      "targetHandle": "property:image"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1785492437794_9kmwwg-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1785492437794_9kmwwg",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1785492437794_9kmwwg-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1785492437794_9kmwwg",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:aspect-node_1785492437794_9kmwwg-property:aspectRatio",
+      "source": "node_1781681576137_start",
+      "target": "node_1785492437794_9kmwwg",
+      "edgeKind": "reference",
+      "sourceHandle": "output:aspect",
+      "targetHandle": "property:aspectRatio"
+    },
+    {
+      "id": "e-node_1785492437794_9kmwwg-source-node_1782272119586_dim19h-target",
+      "source": "node_1785492437794_9kmwwg",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "runtime",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1785492437794_9kmwwg-output:data.images-node_1782272119586_dim19h-property:groups[0].variables[4].value",
+      "source": "node_1785492437794_9kmwwg",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:data.images",
+      "targetHandle": "property:groups[0].variables[4].value"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:mask-node_1782282946001_rr0sss-property:mask",
+      "source": "node_1781681576137_start",
+      "target": "node_1782282946001_rr0sss",
+      "edgeKind": "reference",
+      "sourceHandle": "output:mask",
+      "targetHandle": "property:mask"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:mask-node_1785492437794_9kmwwg-property:mask",
+      "source": "node_1781681576137_start",
+      "target": "node_1785492437794_9kmwwg",
+      "edgeKind": "reference",
+      "sourceHandle": "output:mask",
+      "targetHandle": "property:mask"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-node_1794910407016_su2qb6-mwkjbimi",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1794910407016_su2qb6",
+      "sourceHandle": "case-5",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1794910407016_su2qb6-node_1782272119586_dim19h-mwkjbiof",
+      "source": "node_1794910407016_su2qb6",
+      "target": "node_1782272119586_dim19h",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[5].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[5].conditions[0].field"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[5].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[5].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1794910407016_su2qb6-output:urls-node_1782272119586_dim19h-property:groups[0].variables[5].value",
+      "source": "node_1794910407016_su2qb6",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:urls",
+      "targetHandle": "property:groups[0].variables[5].value"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:plugin-node_1782281779113_6rk17s-input:plugin",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "edgeKind": "reference",
+      "sourceHandle": "output:plugin",
+      "targetHandle": "input:plugin"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:quality-node_1794910407016_su2qb6-property:quality",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1794910407016_su2qb6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:quality",
+      "targetHandle": "property:quality"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:aspect-node_1794910407016_su2qb6-property:ratio",
+      "source": "node_1781681576137_start",
+      "target": "node_1794910407016_su2qb6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:aspect",
+      "targetHandle": "property:ratio"
+    },
+    {
+      "id": "e-node_1783940935348_adxsie-output:urls-node_1794910407016_su2qb6-property:imageUrls",
+      "source": "node_1783940935348_adxsie",
+      "target": "node_1794910407016_su2qb6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:urls",
+      "targetHandle": "property:imageUrls"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1794910407016_su2qb6-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1794910407016_su2qb6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1794910407016_su2qb6-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1794910407016_su2qb6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    }
+  ],
+  "createdAt": 1782271756656,
+  "updatedAt": 1795417601936,
+  "published": false,
+  "enabledPlugins": [
+    "workflow.openai",
+    "workflow.tencent-cos",
+    "workflow.aliyun-ai",
+    "workflow.jimeng",
+    "workflow.ai-image",
+    "workflow.libtv"
+  ],
+  "lastRunAt": 1795626095501,
+  "groups": [],
+  "description": "编辑图片",
+  "variables": [],
+  "lastOpenedAt": 1795595720665,
+  "pluginConfigSchemes": {}
+}

@@ -1,0 +1,1187 @@
+{
+  "id": "d88dcb7c-7f5f-47c8-962c-89217a2c0ad6",
+  "name": "text_to_image",
+  "folderId": null,
+  "nodes": [
+    {
+      "id": "node_1781681576137_start",
+      "type": "start",
+      "label": "开始",
+      "position": {
+        "x": 0,
+        "y": 618
+      },
+      "data": {
+        "inputFields": [
+          {
+            "children": [],
+            "description": "提示词",
+            "key": "prompt",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "children": [],
+            "description": "模型名称（需与所选插件匹配：keling / qwen / jimeng / openai / gemini / libtv 模型 key）",
+            "key": "model",
+            "required": true,
+            "type": "select",
+            "value": "",
+            "inputMode": "native",
+            "options": [
+              "kling/kling-v3-image-generation",
+              "kling/kling-v3-omni-image-generation",
+              "qwen-image-2.0-pro",
+              "qwen-image-2.0",
+              "qwen-image-max",
+              "wan2.7-image-pro",
+              "wan2.7-image",
+              "wan2.6-t2i",
+              "jimeng-5.0",
+              "jimeng-4.6",
+              "jimeng-4.5",
+              "jimeng-4.1",
+              "jimeng-4.0",
+              "jimeng-3.1",
+              "jimeng-3.0",
+              "gpt-image-2",
+              "gpt-image-2.5",
+              "gpt-image-2.5-sunburst",
+              "gpt-image-2.5-flare",
+              "gpt-image-2.6-sunburst",
+              "gpt-image-2.6-flare",
+              "nano-banana",
+              "dall-e-3",
+              "flux-pro-1.1",
+              "flux-kontext-pro",
+              "gemini-3-pro-image-preview",
+              "gemini-2.5-flash-image",
+              "lib-prism",
+              "lib-image-2.6-s",
+              "lib-image-2.6-a",
+              "lib-image-2.5-s",
+              "lib-image-2.5-f",
+              "lib-image-2",
+              "kling-image-4.0",
+              "doubao-seedream-5-5",
+              "doubao-seedream-5-0-pro",
+              "seedream-5",
+              "minimax-h3-image",
+              "minimax-h3-image-hs",
+              "nebula-ultra",
+              "nebula-2.1",
+              "nebula-2-flash",
+              "flux-3-image",
+              "qwen-image-3",
+              "qwen",
+              "mj-v8.2",
+              "mj-v7",
+              "z-image"
+            ]
+          },
+          {
+            "children": [],
+            "inputMode": "native",
+            "key": "aspect",
+            "options": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:3",
+              "3:4"
+            ],
+            "required": true,
+            "type": "select",
+            "value": ""
+          },
+          {
+            "children": [],
+            "inputMode": "native",
+            "key": "size",
+            "options": [
+              "1k",
+              "2k",
+              "4k"
+            ],
+            "required": true,
+            "type": "select",
+            "value": ""
+          },
+          {
+            "children": [],
+            "description": "插件名称（分流依据）",
+            "inputMode": "native",
+            "key": "plugin",
+            "options": [
+              "keling",
+              "qwen",
+              "jimeng",
+              "openai",
+              "gemini",
+              "libtv"
+            ],
+            "required": true,
+            "type": "select",
+            "value": ""
+          },
+          {
+            "children": [],
+            "description": "输出文件格式（jpeg/png/webp/gif），仅 libtv 的 Lib Image 2.6 支持可选；留空用模型默认",
+            "key": "outputFormat",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "children": [],
+            "description": "背景处理（auto/transparent/opaque），仅 libtv 的 Lib Image 2.5/2.6 与 Seedream 5.5 支持可选；留空用模型默认",
+            "key": "background",
+            "type": "string",
+            "value": ""
+          },
+          {
+            "children": [],
+            "description": "画质（1K/2K/4K 或 low/medium/high/xhigh/max），仅 libtv 支持；留空按 size 档位推断",
+            "key": "quality",
+            "type": "string",
+            "value": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "node_1781681576137_end",
+      "type": "end",
+      "label": "结束",
+      "position": {
+        "x": 990,
+        "y": 0
+      },
+      "data": {
+        "outputs": [
+          {
+            "key": "error",
+            "type": "string",
+            "value": "错误的提供商",
+            "children": []
+          }
+        ],
+        "outputPreviewEnabled": true
+      }
+    },
+    {
+      "id": "node_1781686908308_6flfam",
+      "type": "switch",
+      "label": "nodes.switch.label",
+      "position": {
+        "x": 660,
+        "y": 618
+      },
+      "data": {
+        "sourceNodeId": "node_1782281779113_6rk17s",
+        "sourceHandle": "source",
+        "conditions": [
+          {
+            "conditions": [
+              {
+                "compareMode": "value",
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_1781686912427_7hb8",
+                "operator": "equals",
+                "value": "case-0",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "cond_1781686912427_7hb8",
+            "joiner": "and"
+          },
+          {
+            "conditions": [
+              {
+                "compareMode": "value",
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_1782273364173_chpi",
+                "operator": "equals",
+                "value": "case-1",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "cond_1782273364173_chpi",
+            "joiner": "and"
+          },
+          {
+            "conditions": [
+              {
+                "compareMode": "value",
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_1782281410888_ywvg",
+                "operator": "equals",
+                "value": "case-2",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "cond_1782281410888_ywvg",
+            "joiner": "and"
+          },
+          {
+            "conditions": [
+              {
+                "compareMode": "value",
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_1782282908847_d6nx",
+                "operator": "equals",
+                "value": "case-3",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "cond_1782282908847_d6nx",
+            "joiner": "and"
+          },
+          {
+            "conditions": [
+              {
+                "compareMode": "value",
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_1785580628211_2nqq",
+                "operator": "equals",
+                "value": "case-4",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "group_1785580628211_vawg",
+            "joiner": "and"
+          },
+          {
+            "conditions": [
+              {
+                "compareMode": "value",
+                "field": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}",
+                "id": "cond_libtv_case5",
+                "operator": "equals",
+                "value": "case-5",
+                "variable": "{{ __data__[\"node_1782281779113_6rk17s\"].target }}"
+              }
+            ],
+            "id": "group_libtv_case5",
+            "joiner": "and"
+          }
+        ]
+      }
+    },
+    {
+      "id": "node_1782272004979_7i96r6",
+      "type": "aliyun_kling_image_generation",
+      "label": "可灵图像生成",
+      "position": {
+        "x": 990,
+        "y": 1382
+      },
+      "data": {
+        "apiKey": "{{ __config__[\"workflow.aliyun-ai\"][\"apiKey\"]}}",
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "aspectRatio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
+        "resolution": "{{ __data__[\"node_1781681576137_start\"].size }}",
+        "n": 1,
+        "resultType": "single",
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "object",
+                "children": []
+              },
+              {
+                "key": "requestId",
+                "type": "string"
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "sourceHandle": "case-0",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
+        "images": ""
+      }
+    },
+    {
+      "id": "node_1782272119586_dim19h",
+      "type": "variable_aggregate",
+      "label": "nodes.variable_aggregate.label",
+      "position": {
+        "x": 1320,
+        "y": 618
+      },
+      "data": {
+        "strategy": "first_non_empty",
+        "groups": [
+          {
+            "id": 1782272122681,
+            "key": "images",
+            "variables": [
+              {
+                "children": [],
+                "inputMode": "variable",
+                "key": "keling",
+                "type": "any",
+                "value": "{{ __data__[\"node_1782272004979_7i96r6\"].data.images }}"
+              },
+              {
+                "children": [],
+                "inputMode": "variable",
+                "key": "qwen",
+                "type": "any",
+                "value": "{{ __data__[\"node_1782289859119_7p0xhr\"].data.images }}"
+              },
+              {
+                "children": [],
+                "inputMode": "variable",
+                "key": "jimeng",
+                "type": "any",
+                "value": "{{ __data__[\"node_1782289859120_g99w5q\"].data.images }}"
+              },
+              {
+                "children": [],
+                "inputMode": "variable",
+                "key": "openai",
+                "type": "any",
+                "value": "{{ __data__[\"node_1782289859120_bm7co2\"].data.images }}"
+              },
+              {
+                "children": [],
+                "key": "gemini",
+                "type": "any",
+                "value": "{{ __data__[\"node_1785580616019_owvl4v\"].data.images }}"
+              },
+              {
+                "children": [],
+                "inputMode": "variable",
+                "key": "libtv",
+                "type": "any",
+                "value": "{{ __data__[\"node_1794904499930_tthnt1\"].urls }}"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "result",
+            "type": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "string[]",
+                "value": ""
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1782272004979_7i96r6",
+        "sourceHandle": "source"
+      }
+    },
+    {
+      "id": "node_1782272191524_rvv1lk",
+      "type": "end",
+      "label": "nodes.end.label",
+      "position": {
+        "x": 1650,
+        "y": 618
+      },
+      "data": {
+        "outputs": [
+          {
+            "key": "result",
+            "type": "string[]",
+            "value": "{{ __data__[\"node_1782272119586_dim19h\"].result.images }}",
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "node_1782281779113_6rk17s",
+      "type": "run_code",
+      "label": "nodes.run_code.label",
+      "position": {
+        "x": 330,
+        "y": 618
+      },
+      "data": {
+        "code": "async function main({ params }) {\n  // 按插件名称分流：plugin -> switch case（select 受控值，无需归一化）\n  const map = {\n    keling: 'case-0',\n    qwen: 'case-1',\n    jimeng: 'case-2',\n    openai: 'case-3',\n    gemini: 'case-4',\n    libtv: 'case-5'\n  }\n  const target = map[params.plugin] || ''\n  // 模板直引 start 可能产生 undefined/'' 脏值，统一清洗成干净字符串\n  const clean = (v) => {\n    const s = String(v || '').trim()\n    return s === 'undefined' || s === 'null' ? '' : s\n  }\n  // libtv 高级选项：清洗后透传（插件侧按模型 schema 白名单决定是否生效）\n  const outputFormat = clean(params.outputFormat)\n  const background = clean(params.background)\n  // 画质：显式指定优先，否则按 size 档位推断\n  const explicitQuality = clean(params.quality)\n  // size：阿里云用 像素串；quality：libtv 用大写档位\n  const raw = String(params.size || '').toLowerCase()\n  let size = ''\n  let quality = ''\n  if (raw === '1k') {\n    size = '1024*1024'\n    quality = '1K'\n  } else if (raw === '2k') {\n    size = '2048*2048'\n    quality = '2K'\n  } else if (raw === '4k') {\n    quality = '4K'\n  }\n  if (explicitQuality) quality = explicitQuality\n  return { target, size, quality, outputFormat, background }\n}",
+        "sourceNodeId": "node_1781681576137_start",
+        "sourceHandle": "source",
+        "inputFields": [
+          {
+            "children": [],
+            "key": "plugin",
+            "required": true,
+            "type": "string",
+            "value": "{{ __data__[\"node_1781681576137_start\"].plugin }}"
+          },
+          {
+            "children": [],
+            "key": "size",
+            "required": true,
+            "type": "string",
+            "value": "{{ __data__[\"node_1781681576137_start\"].size }}"
+          },
+          {
+            "children": [],
+            "key": "outputFormat",
+            "type": "string",
+            "value": "{{ __data__[\"node_1781681576137_start\"].outputFormat }}"
+          },
+          {
+            "children": [],
+            "key": "background",
+            "type": "string",
+            "value": "{{ __data__[\"node_1781681576137_start\"].background }}"
+          },
+          {
+            "children": [],
+            "key": "quality",
+            "type": "string",
+            "value": "{{ __data__[\"node_1781681576137_start\"].quality }}"
+          }
+        ],
+        "outputs": [
+          {
+            "key": "target",
+            "type": "string"
+          },
+          {
+            "key": "size",
+            "type": "string"
+          },
+          {
+            "key": "quality",
+            "type": "string"
+          },
+          {
+            "key": "outputFormat",
+            "type": "string"
+          },
+          {
+            "key": "background",
+            "type": "string"
+          }
+        ]
+      },
+      "nodeState": "normal"
+    },
+    {
+      "id": "node_1782289859119_7p0xhr",
+      "type": "aliyun_text_to_image",
+      "label": "阿里云AI文生图",
+      "position": {
+        "x": 990,
+        "y": 1173
+      },
+      "data": {
+        "apiKey": "{{ __config__[\"workflow.aliyun-ai\"][\"apiKey\"]}}",
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "size": "{{ __data__[\"node_1782281779113_6rk17s\"].size }}",
+        "n": 1,
+        "promptExtend": "true",
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "object",
+                "children": []
+              },
+              {
+                "key": "requestId",
+                "type": "string"
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "sourceHandle": "case-1",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}"
+      }
+    },
+    {
+      "id": "node_1782289859120_g99w5q",
+      "type": "jimeng_text_to_image",
+      "label": "即梦AI文生图",
+      "position": {
+        "x": 990,
+        "y": 924
+      },
+      "data": {
+        "sessionId": "{{ __config__[\"workflow.jimeng\"][\"sessionId\"] }}",
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "ratio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
+        "resolution": "{{ __data__[\"node_1781681576137_start\"].size }}",
+        "baseUrl": "{{ __config__[\"workflow.jimeng\"][\"baseUrl\"] }}",
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean",
+            "dataType": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "dataType": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "image[]"
+              },
+              {
+                "key": "created",
+                "type": "number",
+                "dataType": "number"
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "sourceHandle": "case-2",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}"
+      }
+    },
+    {
+      "id": "node_1782289859120_bm7co2",
+      "type": "ai_image_generate",
+      "label": "AI图片文生图",
+      "position": {
+        "x": 990,
+        "y": 618
+      },
+      "data": {
+        "apiKey": "{{ __config__[\"workflow.ai-image\"][\"apiKey\"] }}",
+        "baseUrl": "{{ __config__[\"workflow.ai-image\"][\"baseUrl\"] }}",
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "aspectRatio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
+        "n": 1,
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "image[]"
+              },
+              {
+                "key": "taskId",
+                "type": "string"
+              },
+              {
+                "key": "model",
+                "type": "string"
+              },
+              {
+                "key": "created",
+                "type": "number"
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "sourceHandle": "case-3",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}"
+      }
+    },
+    {
+      "id": "node_1785580616019_owvl4v",
+      "type": "ai_image_generate",
+      "label": "gemini",
+      "position": {
+        "x": 990,
+        "y": 389
+      },
+      "data": {
+        "apiKey": "{{ __config__[\"workflow.ai-image\"][\"本地gemini\"][\"apiKey\"] }}",
+        "baseUrl": "{{ __config__[\"workflow.ai-image\"][\"本地gemini\"][\"baseUrl\"] }}",
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "aspectRatio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
+        "n": 1,
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "children": [
+              {
+                "key": "images",
+                "type": "image[]"
+              },
+              {
+                "key": "taskId",
+                "type": "string"
+              },
+              {
+                "key": "model",
+                "type": "string"
+              },
+              {
+                "key": "created",
+                "type": "number"
+              }
+            ]
+          }
+        ],
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "sourceHandle": "case-4",
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
+        "label": "gemini",
+        "apiMode": "responses"
+      }
+    },
+    {
+      "id": "node_1794904499930_tthnt1",
+      "type": "libtv_generate_image",
+      "label": "LibTV文生图",
+      "position": {
+        "x": 990,
+        "y": 180
+      },
+      "data": {
+        "model": "{{ __data__[\"node_1781681576137_start\"].model }}",
+        "quality": "{{ __data__[\"node_1782281779113_6rk17s\"].quality }}",
+        "ratio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
+        "count": 1,
+        "outputs": [
+          {
+            "key": "success",
+            "type": "boolean",
+            "dataType": "boolean"
+          },
+          {
+            "key": "message",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "key": "data",
+            "type": "object",
+            "dataType": "object"
+          },
+          {
+            "key": "urls",
+            "type": "string[]",
+            "dataType": "string[]"
+          }
+        ],
+        "nodeName": "工作流生图",
+        "position": {
+          "x": 990,
+          "y": 1000
+        },
+        "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
+        "sourceHandle": "case-5",
+        "sourceNodeId": "node_1781686908308_6flfam",
+        "cliPath": "{{ __config__[\"workflow.libtv\"][\"cliPath\"] }}",
+        "projectUuid": "",
+        "outputFormat": "{{ __data__[\"node_1782281779113_6rk17s\"].outputFormat }}",
+        "background": "{{ __data__[\"node_1782281779113_6rk17s\"].background }}"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-node_1781686908308_6flfam-default-node_1781681576137_end-target",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1781681576137_end",
+      "sourceHandle": "default",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-case-0-node_1782272004979_7i96r6-target",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1782272004979_7i96r6",
+      "sourceHandle": "case-0"
+    },
+    {
+      "id": "e-node_1782272004979_7i96r6-source-node_1782272119586_dim19h-target",
+      "source": "node_1782272004979_7i96r6",
+      "target": "node_1782272119586_dim19h",
+      "sourceHandle": "source"
+    },
+    {
+      "id": "e-node_1782272119586_dim19h-source-node_1782272191524_rvv1lk-target",
+      "source": "node_1782272119586_dim19h",
+      "target": "node_1782272191524_rvv1lk",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781681576137_start-source-node_1782281779113_6rk17s-target",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "sourceHandle": "source"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-source-node_1781686908308_6flfam-target",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam"
+    },
+    {
+      "id": "e-node_1782289859119_7p0xhr-node_1782272119586_dim19h-mqrtdazy",
+      "source": "node_1782289859119_7p0xhr",
+      "target": "node_1782272119586_dim19h",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1782289859120_g99w5q-node_1782272119586_dim19h-mqrtdazz",
+      "source": "node_1782289859120_g99w5q",
+      "target": "node_1782272119586_dim19h",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1782289859120_bm7co2-node_1782272119586_dim19h-mqrtdazz",
+      "source": "node_1782289859120_bm7co2",
+      "target": "node_1782272119586_dim19h",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-node_1782289859119_7p0xhr-mqrte4le",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1782289859119_7p0xhr",
+      "sourceHandle": "case-1",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-node_1782289859120_g99w5q-mqrte4lg",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1782289859120_g99w5q",
+      "sourceHandle": "case-2",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-node_1782289859120_bm7co2-mqrte4lh",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1782289859120_bm7co2",
+      "sourceHandle": "case-3",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1782272004979_7i96r6-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1782272004979_7i96r6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:aspect-node_1782272004979_7i96r6-property:aspectRatio",
+      "source": "node_1781681576137_start",
+      "target": "node_1782272004979_7i96r6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:aspect",
+      "targetHandle": "property:aspectRatio"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:size-node_1782272004979_7i96r6-property:resolution",
+      "source": "node_1781681576137_start",
+      "target": "node_1782272004979_7i96r6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:size",
+      "targetHandle": "property:resolution"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1782272004979_7i96r6-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1782272004979_7i96r6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1782272004979_7i96r6-output:data.images-node_1782272119586_dim19h-property:groups[0].variables[0].value",
+      "source": "node_1782272004979_7i96r6",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:data.images",
+      "targetHandle": "property:groups[0].variables[0].value"
+    },
+    {
+      "id": "e-node_1782289859119_7p0xhr-output:data.images-node_1782272119586_dim19h-property:groups[0].variables[1].value",
+      "source": "node_1782289859119_7p0xhr",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:data.images",
+      "targetHandle": "property:groups[0].variables[1].value"
+    },
+    {
+      "id": "e-node_1782289859120_g99w5q-output:data.images-node_1782272119586_dim19h-property:groups[0].variables[2].value",
+      "source": "node_1782289859120_g99w5q",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:data.images",
+      "targetHandle": "property:groups[0].variables[2].value"
+    },
+    {
+      "id": "e-node_1782289859120_bm7co2-output:data.images-node_1782272119586_dim19h-property:groups[0].variables[3].value",
+      "source": "node_1782289859120_bm7co2",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:data.images",
+      "targetHandle": "property:groups[0].variables[3].value"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:size-node_1782281779113_6rk17s-input:size",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "edgeKind": "reference",
+      "sourceHandle": "output:size",
+      "targetHandle": "input:size"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1782289859119_7p0xhr-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1782289859119_7p0xhr",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:size-node_1782289859119_7p0xhr-property:size",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1782289859119_7p0xhr",
+      "edgeKind": "reference",
+      "sourceHandle": "output:size",
+      "targetHandle": "property:size"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1782289859119_7p0xhr-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1782289859119_7p0xhr",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1782289859120_g99w5q-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1782289859120_g99w5q",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:aspect-node_1782289859120_g99w5q-property:ratio",
+      "source": "node_1781681576137_start",
+      "target": "node_1782289859120_g99w5q",
+      "edgeKind": "reference",
+      "sourceHandle": "output:aspect",
+      "targetHandle": "property:ratio"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:size-node_1782289859120_g99w5q-property:resolution",
+      "source": "node_1781681576137_start",
+      "target": "node_1782289859120_g99w5q",
+      "edgeKind": "reference",
+      "sourceHandle": "output:size",
+      "targetHandle": "property:resolution"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1782289859120_g99w5q-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1782289859120_g99w5q",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1782289859120_bm7co2-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1782289859120_bm7co2",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:aspect-node_1782289859120_bm7co2-property:aspectRatio",
+      "source": "node_1781681576137_start",
+      "target": "node_1782289859120_bm7co2",
+      "edgeKind": "reference",
+      "sourceHandle": "output:aspect",
+      "targetHandle": "property:aspectRatio"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[0].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[0].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[0].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[0].conditions[0].field"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[1].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[1].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[1].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[1].conditions[0].field"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[2].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[2].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[2].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[2].conditions[0].field"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[3].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[3].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[3].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[3].conditions[0].field"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1782289859120_bm7co2-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1782289859120_bm7co2",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[4].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[4].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[4].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[4].conditions[0].field"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-case-4-node_1785580616019_owvl4v-target",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1785580616019_owvl4v",
+      "edgeKind": "runtime",
+      "sourceHandle": "case-4",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1785580616019_owvl4v-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1785580616019_owvl4v",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1785580616019_owvl4v-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1785580616019_owvl4v",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:aspect-node_1785580616019_owvl4v-property:aspectRatio",
+      "source": "node_1781681576137_start",
+      "target": "node_1785580616019_owvl4v",
+      "edgeKind": "reference",
+      "sourceHandle": "output:aspect",
+      "targetHandle": "property:aspectRatio"
+    },
+    {
+      "id": "e-node_1785580616019_owvl4v-source-node_1782272119586_dim19h-target",
+      "source": "node_1785580616019_owvl4v",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "runtime",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1785580616019_owvl4v-output:data.images-node_1782272119586_dim19h-property:groups[0].variables[4].value",
+      "source": "node_1785580616019_owvl4v",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:data.images",
+      "targetHandle": "property:groups[0].variables[4].value"
+    },
+    {
+      "id": "e-node_1781681576137_start-node_1782281779113_6rk17s-mwkecwtb",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "sourceHandle": "output:plugin",
+      "targetHandle": "input:plugin",
+      "edgeKind": "reference"
+    },
+    {
+      "id": "e-node_1781686908308_6flfam-node_1794904499930_tthnt1-mwkfsxw3",
+      "source": "node_1781686908308_6flfam",
+      "target": "node_1794904499930_tthnt1",
+      "sourceHandle": "case-5",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1794904499930_tthnt1-node_1782272119586_dim19h-mwkfsxwh",
+      "source": "node_1794904499930_tthnt1",
+      "target": "node_1782272119586_dim19h",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[5].conditions[0].field",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[5].conditions[0].field"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:target-node_1781686908308_6flfam-property:conditions[5].conditions[0].variable",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1781686908308_6flfam",
+      "edgeKind": "reference",
+      "sourceHandle": "output:target",
+      "targetHandle": "property:conditions[5].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1794904499930_tthnt1-output:urls-node_1782272119586_dim19h-property:groups[0].variables[5].value",
+      "source": "node_1794904499930_tthnt1",
+      "target": "node_1782272119586_dim19h",
+      "edgeKind": "reference",
+      "sourceHandle": "output:urls",
+      "targetHandle": "property:groups[0].variables[5].value"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:model-node_1794904499930_tthnt1-property:model",
+      "source": "node_1781681576137_start",
+      "target": "node_1794904499930_tthnt1",
+      "edgeKind": "reference",
+      "sourceHandle": "output:model",
+      "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:quality-node_1794904499930_tthnt1-property:quality",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1794904499930_tthnt1",
+      "edgeKind": "reference",
+      "sourceHandle": "output:quality",
+      "targetHandle": "property:quality"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:aspect-node_1794904499930_tthnt1-property:ratio",
+      "source": "node_1781681576137_start",
+      "target": "node_1794904499930_tthnt1",
+      "edgeKind": "reference",
+      "sourceHandle": "output:aspect",
+      "targetHandle": "property:ratio"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:prompt-node_1794904499930_tthnt1-property:prompt",
+      "source": "node_1781681576137_start",
+      "target": "node_1794904499930_tthnt1",
+      "edgeKind": "reference",
+      "sourceHandle": "output:prompt",
+      "targetHandle": "property:prompt"
+    }
+  ],
+  "createdAt": 1782287549292,
+  "updatedAt": 1795057780384,
+  "published": false,
+  "enabledPlugins": [
+    "workflow.openai",
+    "workflow.tencent-cos",
+    "workflow.aliyun-ai",
+    "workflow.jimeng",
+    "workflow.ai-image",
+    "workflow.libtv"
+  ],
+  "lastRunAt": 1795621615973,
+  "groups": [],
+  "description": "文字生成图片",
+  "variables": [],
+  "layoutSnapshot": {
+    "nodeDisplayMode": "normal"
+  },
+  "lastOpenedAt": 1795057208755,
+  "pluginConfigSchemes": {
+    "workflow.ai-image": "hyhawang"
+  }
+}
