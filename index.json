@@ -1,15 +1,5 @@
 [
   {
-    "id": "code-writing",
-    "name": "代码编写",
-    "description": "Planner → Executor → Reviewer → Commit 四阶段代码编写流程",
-    "filename": "code-writing.json",
-    "nodeCount": 4,
-    "agentCount": 4,
-    "md5": "5915b508cc1cff385cae35fb1bf8a5f8",
-    "updatedAt": "2026-11-26T16:01:58.245Z"
-  },
-  {
     "id": "edit-image",
     "name": "edit_image",
     "description": "编辑图片",
@@ -70,16 +60,6 @@
     "updatedAt": "2026-11-26T16:02:14.017Z"
   },
   {
-    "id": "公众号编写-copy",
-    "name": "公众号编写 (Copy)",
-    "description": "选题agent->编辑agent->审批agent",
-    "filename": "公众号编写-copy.json",
-    "nodeCount": 5,
-    "agentCount": 0,
-    "md5": "312cac09eae09eab3d31e222821269e0",
-    "updatedAt": "2026-11-26T16:02:14.022Z"
-  },
-  {
     "id": "批量上传文件",
     "name": "批量上传文件",
     "description": "",
@@ -88,15 +68,5 @@
     "agentCount": 0,
     "md5": "5cf0a0b00ea1ab2ccd550b80a2912b8c",
     "updatedAt": "2026-11-26T16:02:14.023Z"
-  },
-  {
-    "id": "游戏开发工作流",
-    "name": "游戏开发工作流",
-    "description": "游戏开发工作流，从计划->实现->审核",
-    "filename": "游戏开发工作流.json",
-    "nodeCount": 5,
-    "agentCount": 0,
-    "md5": "168db9a827ba1be75bb509319c7cb523",
-    "updatedAt": "2026-11-26T16:02:14.015Z"
   }
 ]
