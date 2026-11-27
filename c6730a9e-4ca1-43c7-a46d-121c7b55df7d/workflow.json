@@ -1,8 +1,9 @@
 {
-  "id": "c72d5ba1-9b64-4e14-a67b-8d32a96a48a0",
+  "id": "c6730a9e-4ca1-43c7-a46d-121c7b55df7d",
   "name": "批量上传文件",
   "type": "normal",
   "folderId": null,
+  "description": "",
   "nodes": [
     {
       "id": "node_1783937424474_start",
@@ -576,14 +577,7 @@
       "targetHandle": "property:array"
     }
   ],
-  "createdAt": 1783937424479,
-  "updatedAt": 1784714610585,
-  "published": false,
-  "lastOpenedAt": 1784714468551,
-  "groups": [],
-  "enabledPlugins": [
-    "workflow.tencent-cos"
-  ],
-  "variables": [],
-  "lastRunAt": 1784714650620
+  "createdAt": 1795792582765,
+  "updatedAt": 1795792582765,
+  "published": false
 }

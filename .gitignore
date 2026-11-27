@@ -5,3 +5,4 @@
 .DS_Store
 */chat.json
 */operation_history.json
+node_modules/
