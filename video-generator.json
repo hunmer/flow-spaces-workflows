@@ -643,6 +643,45 @@
         }
       },
       {
+        "id": "node_1784915000000_upld02",
+        "type": "sub_workflow",
+        "label": "上传参考视频",
+        "position": {
+          "x": 990,
+          "y": 180
+        },
+        "data": {
+          "outputs": [
+            {
+              "key": "urls",
+              "type": "array",
+              "value": [],
+              "inputMode": "native",
+              "children": [
+                {
+                  "key": "url",
+                  "type": "string",
+                  "value": "",
+                  "children": []
+                }
+              ]
+            }
+          ],
+          "sourceNodeId": "node_1781686908308_6flfam",
+          "sourceHandle": "case-3",
+          "inputFields": [
+            {
+              "key": "urls",
+              "type": "string[]",
+              "value": "{{ __data__[\"node_1781681576137_start\"].videos }}",
+              "children": []
+            }
+          ],
+          "workflowId": "c72d5ba1-9b64-4e14-a67b-8d32a96a48a0",
+          "workflowName": "批量上传文件"
+        }
+      },
+      {
         "id": "node_1794936170449_a961b1",
         "type": "libtv_generate_video",
         "label": "LibTV生成视频",
@@ -683,7 +722,7 @@
           "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
           "ratio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
           "modeType": "{{ __data__[\"node_1781681576137_start\"].mode }}",
-          "videoUrls": "{{ __data__[\"node_1781681576137_start\"].videos }}"
+          "videoUrls": "{{ __data__[\"node_1784915000000_upld02\"].urls }}"
         }
       }
     ],
@@ -1026,10 +1065,17 @@
         "targetHandle": "input:plugin"
       },
       {
-        "id": "e-node_1781686908308_6flfam-case-3-node_1794936170449_a961b1-target",
+        "id": "e-node_1781686908308_6flfam-case-3-node_1784915000000_upld02-target",
         "source": "node_1781686908308_6flfam",
-        "target": "node_1794936170449_a961b1",
+        "target": "node_1784915000000_upld02",
         "sourceHandle": "case-3",
+        "targetHandle": "target"
+      },
+      {
+        "id": "e-node_1784915000000_upld02-source-node_1794936170449_a961b1-target",
+        "source": "node_1784915000000_upld02",
+        "target": "node_1794936170449_a961b1",
+        "sourceHandle": "source",
         "targetHandle": "target"
       },
       {
@@ -1128,11 +1174,19 @@
         "targetHandle": "property:modeType"
       },
       {
-        "id": "e-node_1781681576137_start-output:videos-node_1794936170449_a961b1-property:videoUrls",
+        "id": "e-node_1781681576137_start-output:videos-node_1784915000000_upld02-input:urls",
         "source": "node_1781681576137_start",
-        "target": "node_1794936170449_a961b1",
+        "target": "node_1784915000000_upld02",
         "edgeKind": "reference",
         "sourceHandle": "output:videos",
+        "targetHandle": "input:urls"
+      },
+      {
+        "id": "e-node_1784915000000_upld02-output:urls-node_1794936170449_a961b1-property:videoUrls",
+        "source": "node_1784915000000_upld02",
+        "target": "node_1794936170449_a961b1",
+        "edgeKind": "reference",
+        "sourceHandle": "output:urls",
         "targetHandle": "property:videoUrls"
       }
     ]

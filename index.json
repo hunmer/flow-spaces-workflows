@@ -54,10 +54,10 @@
     "name": "video_generator",
     "description": "生成视频",
     "filename": "video-generator.json",
-    "nodeCount": 14,
+    "nodeCount": 15,
     "agentCount": 0,
-    "md5": "c1d276187e21feabcb5e9e819f07efcb",
-    "updatedAt": "2026-11-26T16:02:14.017Z"
+    "md5": "4b48029d05ad43ec0e8dfda5a1feecf9",
+    "updatedAt": "2026-11-29T05:32:06.166Z"
   },
   {
     "id": "批量上传文件",
