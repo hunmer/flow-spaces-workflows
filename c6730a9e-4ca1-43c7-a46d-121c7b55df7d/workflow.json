@@ -578,6 +578,11 @@
     }
   ],
   "createdAt": 1795792582765,
-  "updatedAt": 1795792582765,
-  "published": false
+  "updatedAt": 1795929169996,
+  "published": false,
+  "lastOpenedAt": 1795929159811,
+  "groups": [],
+  "enabledPlugins": [
+    "workflow.tencent-cos"
+  ]
 }
