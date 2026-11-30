@@ -1160,10 +1160,50 @@
       "edgeKind": "reference",
       "sourceHandle": "output:prompt",
       "targetHandle": "property:prompt"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:outputFormat-node_1782281779113_6rk17s-input:outputFormat",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "edgeKind": "reference",
+      "sourceHandle": "output:outputFormat",
+      "targetHandle": "input:outputFormat"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:background-node_1782281779113_6rk17s-input:background",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "edgeKind": "reference",
+      "sourceHandle": "output:background",
+      "targetHandle": "input:background"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:quality-node_1782281779113_6rk17s-input:quality",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "edgeKind": "reference",
+      "sourceHandle": "output:quality",
+      "targetHandle": "input:quality"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:outputFormat-node_1794904499930_tthnt1-property:outputFormat",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1794904499930_tthnt1",
+      "edgeKind": "reference",
+      "sourceHandle": "output:outputFormat",
+      "targetHandle": "property:outputFormat"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:background-node_1794904499930_tthnt1-property:background",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1794904499930_tthnt1",
+      "edgeKind": "reference",
+      "sourceHandle": "output:background",
+      "targetHandle": "property:background"
     }
   ],
   "createdAt": 1782287549292,
-  "updatedAt": 1795057780384,
+  "updatedAt": 1796044762347,
   "published": false,
   "enabledPlugins": [
     "workflow.openai",
@@ -1180,7 +1220,7 @@
   "layoutSnapshot": {
     "nodeDisplayMode": "normal"
   },
-  "lastOpenedAt": 1795886965032,
+  "lastOpenedAt": 1796044743270,
   "pluginConfigSchemes": {
     "workflow.ai-image": "hyhawang"
   }

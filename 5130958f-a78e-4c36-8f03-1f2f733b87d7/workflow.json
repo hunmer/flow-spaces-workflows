@@ -58,6 +58,7 @@
               "I2V-01-Director",
               "I2V-01-live",
               "I2V-01",
+              "magi-2",
               "star-video2.5",
               "star-video2.5-draft",
               "star-video2.5-flash",
@@ -601,6 +602,35 @@
       }
     },
     {
+      "id": "node_1784915000000_cosgate",
+      "type": "switch",
+      "label": "是否使用 LibTV",
+      "position": {
+        "x": 330,
+        "y": 180
+      },
+      "data": {
+        "sourceNodeId": "node_1781681576137_start",
+        "sourceHandle": "source",
+        "conditions": [
+          {
+            "id": "cond_skip_cos_for_libtv",
+            "joiner": "and",
+            "conditions": [
+              {
+                "id": "cond_skip_cos_for_libtv",
+                "variable": "{{ __data__[\"node_1781681576137_start\"].plugin }}",
+                "field": "{{ __data__[\"node_1781681576137_start\"].plugin }}",
+                "compareMode": "value",
+                "operator": "equals",
+                "value": "libtv"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "node_1784915000000_upld01",
       "type": "sub_workflow",
       "label": "批量上传文件",
@@ -615,42 +645,13 @@
             "type": "string[]"
           }
         ],
-        "sourceNodeId": "node_1781681576137_start",
-        "sourceHandle": "source",
+        "sourceNodeId": "node_1784915000000_cosgate",
+        "sourceHandle": "default",
         "inputFields": [
           {
             "key": "urls",
             "type": "string[]",
             "value": "{{ __data__[\"node_1781681576137_start\"].images }}",
-            "children": []
-          }
-        ],
-        "workflowId": "c6730a9e-4ca1-43c7-a46d-121c7b55df7d",
-        "workflowName": "批量上传文件"
-      }
-    },
-    {
-      "id": "node_1784915000000_upld02",
-      "type": "sub_workflow",
-      "label": "上传参考视频",
-      "position": {
-        "x": 990,
-        "y": 180
-      },
-      "data": {
-        "outputs": [
-          {
-            "key": "urls",
-            "type": "string[]"
-          }
-        ],
-        "sourceNodeId": "node_1781686908308_6flfam",
-        "sourceHandle": "case-3",
-        "inputFields": [
-          {
-            "key": "urls",
-            "type": "string[]",
-            "value": "{{ __data__[\"node_1781681576137_start\"].videos }}",
             "children": []
           }
         ],
@@ -694,12 +695,12 @@
             "type": "string"
           }
         ],
-        "imageUrls": "{{ __data__[\"node_1784915000000_upld01\"].urls }}",
+        "imageUrls": "{{ __data__[\"node_1781681576137_start\"].images }}",
         "nodeName": "工作流生成视频",
         "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
         "ratio": "{{ __data__[\"node_1781681576137_start\"].aspect }}",
         "modeType": "{{ __data__[\"node_1781681576137_start\"].mode }}",
-        "videoUrls": "{{ __data__[\"node_1784915000000_upld02\"].urls }}"
+        "videoUrls": "{{ __data__[\"node_1781681576137_start\"].videos }}"
       }
     }
   ],
@@ -782,10 +783,41 @@
       "targetHandle": "target"
     },
     {
-      "id": "e-node_1781681576137_start-node_1784915000000_upld01",
+      "id": "e-node_1781681576137_start-source-node_1784915000000_cosgate-target",
       "source": "node_1781681576137_start",
+      "target": "node_1784915000000_cosgate",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1784915000000_cosgate-default-node_1784915000000_upld01-target",
+      "source": "node_1784915000000_cosgate",
       "target": "node_1784915000000_upld01",
-      "sourceHandle": "source"
+      "sourceHandle": "default",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1784915000000_cosgate-case-0-node_1782302001142_j2q220-target",
+      "source": "node_1784915000000_cosgate",
+      "target": "node_1782302001142_j2q220",
+      "sourceHandle": "case-0",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:plugin-node_1784915000000_cosgate-property:conditions[0].conditions[0].variable",
+      "source": "node_1781681576137_start",
+      "target": "node_1784915000000_cosgate",
+      "edgeKind": "reference",
+      "sourceHandle": "output:plugin",
+      "targetHandle": "property:conditions[0].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:plugin-node_1784915000000_cosgate-property:conditions[0].conditions[0].field",
+      "source": "node_1781681576137_start",
+      "target": "node_1784915000000_cosgate",
+      "edgeKind": "reference",
+      "sourceHandle": "output:plugin",
+      "targetHandle": "property:conditions[0].conditions[0].field"
     },
     {
       "id": "e-node_1781681576137_start-output:images-node_1784915000000_upld01-input:urls",
@@ -1042,17 +1074,10 @@
       "targetHandle": "input:plugin"
     },
     {
-      "id": "e-node_1781686908308_6flfam-case-3-node_1784915000000_upld02-target",
+      "id": "e-node_1781686908308_6flfam-case-3-node_1794936170449_a961b1-target",
       "source": "node_1781686908308_6flfam",
-      "target": "node_1784915000000_upld02",
-      "sourceHandle": "case-3",
-      "targetHandle": "target"
-    },
-    {
-      "id": "e-node_1784915000000_upld02-source-node_1794936170449_a961b1-target",
-      "source": "node_1784915000000_upld02",
       "target": "node_1794936170449_a961b1",
-      "sourceHandle": "source",
+      "sourceHandle": "case-3",
       "targetHandle": "target"
     },
     {
@@ -1080,11 +1105,11 @@
       "targetHandle": "property:ratio"
     },
     {
-      "id": "e-node_1784915000000_upld01-output:urls-node_1794936170449_a961b1-property:imageUrls",
-      "source": "node_1784915000000_upld01",
+      "id": "e-node_1781681576137_start-output:images-node_1794936170449_a961b1-property:imageUrls",
+      "source": "node_1781681576137_start",
       "target": "node_1794936170449_a961b1",
       "edgeKind": "reference",
-      "sourceHandle": "output:urls",
+      "sourceHandle": "output:images",
       "targetHandle": "property:imageUrls"
     },
     {
@@ -1151,24 +1176,16 @@
       "targetHandle": "property:modeType"
     },
     {
-      "id": "e-node_1781681576137_start-output:videos-node_1784915000000_upld02-input:urls",
+      "id": "e-node_1781681576137_start-output:videos-node_1794936170449_a961b1-property:videoUrls",
       "source": "node_1781681576137_start",
-      "target": "node_1784915000000_upld02",
-      "edgeKind": "reference",
-      "sourceHandle": "output:videos",
-      "targetHandle": "input:urls"
-    },
-    {
-      "id": "e-node_1784915000000_upld02-output:urls-node_1794936170449_a961b1-property:videoUrls",
-      "source": "node_1784915000000_upld02",
       "target": "node_1794936170449_a961b1",
       "edgeKind": "reference",
-      "sourceHandle": "output:urls",
+      "sourceHandle": "output:videos",
       "targetHandle": "property:videoUrls"
     }
   ],
   "createdAt": 1782275955731,
-  "updatedAt": 1795929937741,
+  "updatedAt": 1795942044621,
   "published": false,
   "enabledPlugins": [
     "workflow.openai",
@@ -1178,7 +1195,7 @@
     "workflow.minimax",
     "workflow.libtv"
   ],
-  "lastRunAt": 1795931013276,
+  "lastRunAt": 1796051101200,
   "groups": [],
   "description": "生成视频",
   "variables": [],
