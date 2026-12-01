@@ -624,6 +624,35 @@
       }
     },
     {
+      "id": "node_1784915000000_cosgate",
+      "type": "switch",
+      "label": "是否使用 LibTV",
+      "position": {
+        "x": 330,
+        "y": 180
+      },
+      "data": {
+        "sourceNodeId": "node_1781681576137_start",
+        "sourceHandle": "source",
+        "conditions": [
+          {
+            "id": "cond_skip_cos_for_libtv",
+            "joiner": "and",
+            "conditions": [
+              {
+                "id": "cond_skip_cos_for_libtv",
+                "variable": "{{ __data__[\"node_1781681576137_start\"].plugin }}",
+                "field": "{{ __data__[\"node_1781681576137_start\"].plugin }}",
+                "compareMode": "value",
+                "operator": "equals",
+                "value": "libtv"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "node_1783940935348_adxsie",
       "type": "sub_workflow",
       "label": "nodes.sub_workflow.label",
@@ -648,8 +677,8 @@
             ]
           }
         ],
-        "sourceNodeId": "node_1781681576137_start",
-        "sourceHandle": "source",
+        "sourceNodeId": "node_1784915000000_cosgate",
+        "sourceHandle": "default",
         "inputFields": [
           {
             "key": "urls",
@@ -768,7 +797,7 @@
           }
         ],
         "cliPath": "{{ __config__[\"workflow.libtv\"][\"cliPath\"] }}",
-        "imageUrls": "{{ __data__[\"node_1783940935348_adxsie\"].urls }}",
+        "imageUrls": "{{ __data__[\"node_1781681576137_start\"].images }}",
         "nodeName": "工作流编辑图",
         "prompt": "{{ __data__[\"node_1781681576137_start\"].prompt }}",
         "sourceHandle": "case-5",
@@ -1066,10 +1095,41 @@
       "targetHandle": "property:conditions[3].conditions[0].field"
     },
     {
-      "id": "e-node_1781681576137_start-source-node_1783940935348_adxsie-target",
+      "id": "e-node_1781681576137_start-source-node_1784915000000_cosgate-target",
       "source": "node_1781681576137_start",
+      "target": "node_1784915000000_cosgate",
+      "sourceHandle": "source",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1784915000000_cosgate-default-node_1783940935348_adxsie-target",
+      "source": "node_1784915000000_cosgate",
       "target": "node_1783940935348_adxsie",
-      "sourceHandle": "source"
+      "sourceHandle": "default",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1784915000000_cosgate-case-0-node_1782281779113_6rk17s-target",
+      "source": "node_1784915000000_cosgate",
+      "target": "node_1782281779113_6rk17s",
+      "sourceHandle": "case-0",
+      "targetHandle": "target"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:plugin-node_1784915000000_cosgate-property:conditions[0].conditions[0].variable",
+      "source": "node_1781681576137_start",
+      "target": "node_1784915000000_cosgate",
+      "edgeKind": "reference",
+      "sourceHandle": "output:plugin",
+      "targetHandle": "property:conditions[0].conditions[0].variable"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:plugin-node_1784915000000_cosgate-property:conditions[0].conditions[0].field",
+      "source": "node_1781681576137_start",
+      "target": "node_1784915000000_cosgate",
+      "edgeKind": "reference",
+      "sourceHandle": "output:plugin",
+      "targetHandle": "property:conditions[0].conditions[0].field"
     },
     {
       "id": "e-node_1781681576137_start-output:images-node_1783940935348_adxsie-input:urls",
@@ -1280,11 +1340,11 @@
       "targetHandle": "property:ratio"
     },
     {
-      "id": "e-node_1783940935348_adxsie-output:urls-node_1794910407016_su2qb6-property:imageUrls",
-      "source": "node_1783940935348_adxsie",
+      "id": "e-node_1781681576137_start-output:images-node_1794910407016_su2qb6-property:imageUrls",
+      "source": "node_1781681576137_start",
       "target": "node_1794910407016_su2qb6",
       "edgeKind": "reference",
-      "sourceHandle": "output:urls",
+      "sourceHandle": "output:images",
       "targetHandle": "property:imageUrls"
     },
     {
