@@ -664,17 +664,7 @@
         "outputs": [
           {
             "key": "urls",
-            "type": "array",
-            "value": [],
-            "inputMode": "native",
-            "children": [
-              {
-                "key": "url",
-                "type": "string",
-                "value": "",
-                "children": []
-              }
-            ]
+            "type": "string[]"
           }
         ],
         "sourceNodeId": "node_1784915000000_cosgate",
@@ -687,7 +677,7 @@
             "children": []
           }
         ],
-        "workflowId": "c72d5ba1-9b64-4e14-a67b-8d32a96a48a0",
+        "workflowId": "c6730a9e-4ca1-43c7-a46d-121c7b55df7d",
         "workflowName": "批量上传文件"
       }
     },
@@ -1362,10 +1352,50 @@
       "edgeKind": "reference",
       "sourceHandle": "output:model",
       "targetHandle": "property:model"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:outputFormat-node_1782281779113_6rk17s-input:outputFormat",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "edgeKind": "reference",
+      "sourceHandle": "output:outputFormat",
+      "targetHandle": "input:outputFormat"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:background-node_1782281779113_6rk17s-input:background",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "edgeKind": "reference",
+      "sourceHandle": "output:background",
+      "targetHandle": "input:background"
+    },
+    {
+      "id": "e-node_1781681576137_start-output:quality-node_1782281779113_6rk17s-input:quality",
+      "source": "node_1781681576137_start",
+      "target": "node_1782281779113_6rk17s",
+      "edgeKind": "reference",
+      "sourceHandle": "output:quality",
+      "targetHandle": "input:quality"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:outputFormat-node_1794910407016_su2qb6-property:outputFormat",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1794910407016_su2qb6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:outputFormat",
+      "targetHandle": "property:outputFormat"
+    },
+    {
+      "id": "e-node_1782281779113_6rk17s-output:background-node_1794910407016_su2qb6-property:background",
+      "source": "node_1782281779113_6rk17s",
+      "target": "node_1794910407016_su2qb6",
+      "edgeKind": "reference",
+      "sourceHandle": "output:background",
+      "targetHandle": "property:background"
     }
   ],
   "createdAt": 1782271756656,
-  "updatedAt": 1795417601936,
+  "updatedAt": 1796092226427,
   "published": false,
   "enabledPlugins": [
     "workflow.openai",
@@ -1375,10 +1405,10 @@
     "workflow.ai-image",
     "workflow.libtv"
   ],
-  "lastRunAt": 1795626095501,
+  "lastRunAt": 1796092492132,
   "groups": [],
   "description": "编辑图片",
   "variables": [],
-  "lastOpenedAt": 1795595720665,
+  "lastOpenedAt": 1796091377950,
   "pluginConfigSchemes": {}
 }

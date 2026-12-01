@@ -1185,7 +1185,7 @@
     }
   ],
   "createdAt": 1782275955731,
-  "updatedAt": 1795942044621,
+  "updatedAt": 1796092245459,
   "published": false,
   "enabledPlugins": [
     "workflow.openai",
@@ -1195,11 +1195,11 @@
     "workflow.minimax",
     "workflow.libtv"
   ],
-  "lastRunAt": 1796058542944,
+  "lastRunAt": 1796104837885,
   "groups": [],
   "description": "生成视频",
   "variables": [],
-  "lastOpenedAt": 1795930701658,
+  "lastOpenedAt": 1796093720358,
   "layoutSnapshot": {
     "nodeDisplayMode": "icon",
     "edgePathType": "bezier"

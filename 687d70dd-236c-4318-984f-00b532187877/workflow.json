@@ -1,0 +1,43 @@
+{
+  "id": "687d70dd-236c-4318-984f-00b532187877",
+  "name": "test",
+  "type": "normal",
+  "folderId": null,
+  "nodes": [
+    {
+      "id": "node_1796089244513_start",
+      "type": "start",
+      "label": "开始",
+      "position": {
+        "x": 250,
+        "y": 50
+      },
+      "data": {}
+    },
+    {
+      "id": "node_1796089244513_end",
+      "type": "end",
+      "label": "结束",
+      "position": {
+        "x": 250,
+        "y": 400
+      },
+      "data": {}
+    },
+    {
+      "id": "node_1796089324652_vg20w0",
+      "type": "switch",
+      "label": "nodes.switch.label",
+      "position": {
+        "x": 420,
+        "y": 195
+      },
+      "data": {}
+    }
+  ],
+  "edges": [],
+  "createdAt": 1796089244528,
+  "updatedAt": 1796089335686,
+  "published": false,
+  "lastOpenedAt": 1796089244536
+}
